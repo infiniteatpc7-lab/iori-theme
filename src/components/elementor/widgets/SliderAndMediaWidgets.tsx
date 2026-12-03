@@ -52,15 +52,31 @@ export function SliderAndMediaWidget({
 
     case "iori-brand":
     case "iori-brand-two": {
-      const list = arr(settings.brand_list || settings.carousel || settings.list);
+      const list = arr(
+        settings.brand_item_list || settings.brand_list || settings.carousel || settings.list
+      );
+      const title = str(settings.brand_title);
       return (
-        <div className="box-list-brand wow animate__animated animate__fadeIn">
-          <div className="row align-items-center justify-content-center">
-            {list.map((item, idx) => (
-              <div key={idx} className="col-lg-2 col-md-3 col-sm-4 col-6 text-center mb-20">
-                <img src={getImgUrl(item.brand_img || item.image || item)} alt="iori" />
+        <div className="section">
+          <div className="box-radius-logo">
+            {title && (
+              <div className="text-center">
+                <p className="brand_title wow animate__animated animate__fadeInUp">{title}</p>
               </div>
-            ))}
+            )}
+            <div>
+              <ul className="list-partners mb-0 wow animate__animated animate__fadeInUp">
+                {list.map((item, idx) => {
+                  const src = getImgUrl(item.brand_img || item.image || item);
+                  if (!src) return null;
+                  return (
+                    <li key={idx}>
+                      <img src={src} alt="iori" />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
       );
@@ -253,7 +269,10 @@ export function SliderAndMediaWidget({
                             dangerouslySetInnerHTML={{ __html: descHtml }}
                           />
                           {(dateText || starImg) && (
-                            <div className="card-bottom-info mt-15 d-flex justify-content-between align-items-center">
+                            <div
+                              className="card-bottom-info mt-20 pt-15 d-flex justify-content-between align-items-center"
+                              style={{ borderTop: "1px solid #E0E6F7" }}
+                            >
                               {dateText && <span className="font-xs color-grey-400">{dateText}</span>}
                               {starImg && (
                                 <div className="rating">
@@ -280,27 +299,65 @@ export function SliderAndMediaWidget({
     }
 
     case "iori-testimonial-five": {
+      const authorImg = getImgUrl(
+        settings.testimonial_five_author_img || settings.testimonial_five_img || settings.image
+      );
+      const authorImgLink = getLinkUrl(settings.testimonial_five_author_img_link);
+      const authorTitle = str(
+        settings.testimonial_five_author_title ||
+          settings.testimonial_five_name ||
+          settings.name ||
+          settings.title
+      );
+      const authorTitleLink = getLinkUrl(settings.testimonial_five_author_title_link);
+      const dept = str(
+        settings.testimonial_five_author_department ||
+          settings.testimonial_five_designation ||
+          settings.designation
+      );
+      const descHtml = str(settings.testimonial_five_desc || settings.desc);
+      const dateStr = str(settings.testimonial_five_date);
+      const starUrl = getImgUrl(settings.testimonial_five_rating_star);
+      const ratingCount = parseInt(str(settings.testimonial_five_rating, "5"), 10) || 5;
+
       return (
-        <div className="card-testimonial-grid hover-up wow animate__animated animate__fadeInUp">
-          <div className="box-author mb-10">
-            {getImgUrl(settings.testimonial_five_img || settings.image) && (
-              <img src={getImgUrl(settings.testimonial_five_img || settings.image)} alt="iori" />
-            )}
-            <div className="author-info">
-              <span className="font-md-bold color-brand-1 author-name">
-                {str(settings.testimonial_five_name || settings.name || settings.title)}
-              </span>
-              <span className="font-xs color-grey-500 department">
-                {str(settings.testimonial_five_designation || settings.designation)}
-              </span>
+        <div className="box-testimonial-2">
+          <div className="wow animate__animated animate__fadeIn">
+            <div className="card-testimonial-grid">
+              <div className="box-author mb-10">
+                {authorImg && (
+                  <a href={authorImgLink}>
+                    <img src={authorImg} alt={authorTitle || "iori"} />
+                  </a>
+                )}
+                <div className="author-info">
+                  <a href={authorTitleLink}>
+                    <span className="author-name font-md-bold color-brand-1">{authorTitle}</span>
+                  </a>
+                  <span className="department font-xs color-grey-500">{dept}</span>
+                </div>
+              </div>
+              <div
+                className="testimonial_five_desc font-md color-grey-500"
+                dangerouslySetInnerHTML={{ __html: descHtml }}
+              />
+              {(dateStr || starUrl) && (
+                <div
+                  className="card-bottom-info mt-20 pt-15 d-flex justify-content-between align-items-center"
+                  style={{ borderTop: "1px solid #E0E6F7" }}
+                >
+                  <span className="date-post font-xs color-grey-400">{dateStr}</span>
+                  {starUrl && (
+                    <div className="rating text-end">
+                      {Array.from({ length: ratingCount }).map((_, i) => (
+                        <img key={i} src={starUrl} alt="star" />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
-          <div
-            className="font-md color-grey-500"
-            dangerouslySetInnerHTML={{
-              __html: str(settings.testimonial_five_desc || settings.desc),
-            }}
-          />
         </div>
       );
     }

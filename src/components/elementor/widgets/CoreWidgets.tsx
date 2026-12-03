@@ -19,7 +19,7 @@ export function CoreWidget({
       const Tag = ["h1", "h2", "h3", "h4", "h5", "h6", "div", "span", "p"].includes(tag)
         ? tag
         : "h2";
-      const cls = `elementor-heading-title ${align ? `elementor-align-${align}` : ""}`;
+      const cls = `elementor-heading-title ${!color ? "color-brand-1" : ""} ${align ? `elementor-align-${align}` : ""}`;
       return (
         <Tag
           className={cls}

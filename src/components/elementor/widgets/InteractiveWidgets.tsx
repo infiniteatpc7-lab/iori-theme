@@ -103,7 +103,88 @@ export function InteractiveWidget({
       );
     }
 
-    case "iori-tabs":
+    case "iori-tabs": {
+      const topTitle = str(settings.tabs_top_title);
+      const tabs = arr(settings.iori_tabs);
+      const cards = arr(settings.iori_cards);
+      const activeTabName = tabs[activeTab] ? str(tabs[activeTab].tab_name) : "";
+      const visibleCards =
+        activeTabName && cards.some((c) => str(c.card_type) === activeTabName)
+          ? cards.filter((c) => str(c.card_type) === activeTabName)
+          : cards;
+
+      return (
+        <section className="section tabs-section">
+          <div className="container">
+            {topTitle && (
+              <div className="row justify-content-center">
+                <div className="col-md-10 col-lg-8 text-center">
+                  <h2 className="top_title color-brand-1 mb-20 wow animate__animated animate__fadeInUp">
+                    {topTitle}
+                  </h2>
+                </div>
+              </div>
+            )}
+            {tabs.length > 0 && (
+              <div className="text-center mt-25 mb-65 wow animate__animated animate__fadeIn">
+                <div className="box-social-media">
+                  <ul className="tabs-plan change-media" role="tablist">
+                    {tabs.map((tab, idx) => (
+                      <li key={idx}>
+                        <a
+                          className={activeTab === idx ? "active" : ""}
+                          href={`#tab-${idx}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setActiveTab(idx);
+                          }}
+                        >
+                          {str(tab.tab_name)}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+            <div className="row mt-50">
+              {visibleCards.map((card, idx) => {
+                const imgUrl = getImgUrl(card.card_image);
+                return (
+                  <div key={idx} className="col-lg-4 col-md-6 social-media">
+                    <div className="card-offer-style-2 wow animate__animated animate__fadeInUp">
+                      <div className="card-offer hover-up">
+                        {imgUrl && (
+                          <div className="card-image">
+                            <img src={imgUrl} alt={str(card.card_title, "iori")} />
+                          </div>
+                        )}
+                        <div className="card-info">
+                          <h4 className="title color-brand-1 mb-15 mt-0">
+                            {str(card.card_title)}
+                          </h4>
+                          <p className="desc mb-15">{str(card.card_description)}</p>
+                          <div className="box-button-offer">
+                            <a
+                              href={getLinkUrl(card.card_button_link)}
+                              className="btn btn-default font-sm-bold pl-0 color-brand-1"
+                            >
+                              {str(card.card_button_text, "Learn more")}
+                              <ArrowRightIcon />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
     case "tabs-three":
     case "iori-tabs-four": {
       const list = arr(settings.tabs_list || settings.list);
@@ -214,6 +295,10 @@ export function InteractiveWidget({
                         )}
                         <div className="mt-20 d-flex align-items-center justify-content-between">
                           <div className="box-author">
+                            <img
+                              src="https://jthemes.net/themes/wp/iori/wp-content/uploads/2023/05/author.png"
+                              alt="Iori Team"
+                            />
                             <div className="author-info">
                               <span className="font-md-bold color-brand-1 author-name">
                                 Iori Team

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, CheckIcon } from "../utils";
 
 export function CardAndPricingWidget({
@@ -10,6 +10,7 @@ export function CardAndPricingWidget({
   widgetType: string;
   settings: Record<string, unknown>;
 }) {
+  const [priceTab, setPriceTab] = useState<"monthly" | "yearly">("monthly");
   switch (widgetType) {
     case "iori-card": {
       const cardImg = getImgUrl(settings.card_img);
@@ -196,7 +197,123 @@ export function CardAndPricingWidget({
       );
     }
 
-    case "iori-price-two":
+    case "iori-price-two": {
+      const cards = arr(settings.price_two_card_list);
+      const monthlyLabel = str(settings.price_two_monthly_tab, "Monthly");
+      const yearlyLabel = str(settings.price_two_yearly_tab, "Yearly");
+      const colClass = str(settings.price_table_col, "col-xl-4");
+      const tableStyle = str(settings.price_table_style, "style1");
+      const activeType =
+        priceTab === "monthly" ? monthlyLabel.toLowerCase() : yearlyLabel.toLowerCase();
+      const filteredCards = cards.some(
+        (c) => str(c.price_two_card_type).toLowerCase() === activeType
+      )
+        ? cards.filter((c) => str(c.price_two_card_type).toLowerCase() === activeType)
+        : cards;
+
+      return (
+        <section className="section">
+          <div className="row align-items-center">
+            <div className="col-lg-12 text-center">
+              <ul className="tabs-plan change-price-plan" role="tablist">
+                <li className="wow animate__animated animate__fadeIn">
+                  <a
+                    className={priceTab === "monthly" ? "active" : ""}
+                    href="#monthly"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setPriceTab("monthly");
+                    }}
+                  >
+                    {monthlyLabel}
+                  </a>
+                </li>
+                <li className="wow animate__animated animate__fadeIn" data-wow-delay=".1s">
+                  <a
+                    className={priceTab === "yearly" ? "active" : ""}
+                    href="#yearly"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setPriceTab("yearly");
+                    }}
+                  >
+                    {yearlyLabel}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div className="row mt-50">
+            {filteredCards.map((card, idx) => {
+              const imgUrl = getImgUrl(card.price_two_image);
+              const featureItems = str(card.price_two_lists)
+                .split(/<br\s*\/?>|\n/i)
+                .map((s) => s.trim())
+                .filter(Boolean);
+              return (
+                <div
+                  key={idx}
+                  className={`${colClass} col-lg-6 col-md-6 wow animate__animated animate__fadeIn`}
+                >
+                  <div
+                    className={`${
+                      tableStyle === "style2" ? "card-plan" : "card-plan-default"
+                    } card-plan-style-2 hover-up`}
+                  >
+                    <div className={`card-plan ${tableStyle === "style2" ? "style-plan2" : ""}`}>
+                      {Boolean(card.price_two_popular) && str(card.price_two_populartext) && (
+                        <label className="popular">{str(card.price_two_populartext)}</label>
+                      )}
+                      <div className="card-image-plan">
+                        {imgUrl && (
+                          <div className="icon-plan">
+                            <img src={imgUrl} alt={str(card.price_two_title, "iori")} />
+                          </div>
+                        )}
+                        <div className="info-plan">
+                          <h4 className="title color-brand-1 my-0">{str(card.price_two_title)}</h4>
+                          <div className="subtitle">{str(card.price_two_subtitle)}</div>
+                        </div>
+                      </div>
+                      <div className="box-day-trial">
+                        <span className="font-lg-bold color-brand-1">
+                          {str(card.price_two_price)}
+                        </span>
+                        <span className="duration">{str(card.price_two_duration)}</span>
+                        <br />
+                        <span className="bill">{str(card.price_two_bill)}</span>
+                      </div>
+                      <div className="mt-20">
+                        <a
+                          className="btn btn-brand-1-full hover-up"
+                          href={getLinkUrl(card.price_two_btn_link)}
+                        >
+                          {str(card.price_two_btn, "Get Started")}
+                          <ArrowRightIcon className="w-6 h-6 icon-16 ml-10" />
+                        </a>
+                      </div>
+                    </div>
+                    {featureItems.length > 0 && (
+                      <div className="mt-30 mb-30 wow animate__animated animate__fadeIn">
+                        <ul className="list-ticks list-ticks-2">
+                          {featureItems.map((feat, fIdx) => (
+                            <li key={fIdx}>
+                              <CheckIcon />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      );
+    }
+
     case "iori-price-table": {
       const list = arr(settings.price_plan_lists || settings.list);
       return (

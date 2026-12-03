@@ -49,6 +49,13 @@
   padding: 10px;
 }
 
+.elementor-section-full_width
+  > .elementor-container
+  > .elementor-column:only-child
+  > .elementor-widget-wrap {
+  padding: 0;
+}
+
 .elementor-widget {
   position: relative;
   width: 100%;

@@ -213,19 +213,44 @@ export function ContentWidget({
     }
 
     case "iori-button": {
+      const title = str(settings.button_title || settings.button_text || settings.btn_text || "Learn More");
+      const link = getLinkUrl(settings.button_link || settings.btn_link);
       return (
-        <div className="box-button wow animate__animated animate__fadeInUp">
-          <a
-            className="btn btn-brand-1 hover-up"
-            href={getLinkUrl(settings.button_link || settings.btn_link)}
-          >
-            {str(settings.button_text || settings.btn_text || "Learn More")}
+        <div className="default-btn">
+          <a href={link} className="btn btn-default pl-0">
+            {title}
+            <ArrowRightIcon />
           </a>
         </div>
       );
     }
 
     case "iori-button-group": {
+      const appTitle = str(settings.button_group_app_btn_title);
+      const learnTitle = str(settings.button_group_learn_btn_title || settings.button_group_btn);
+      if (appTitle || learnTitle) {
+        return (
+          <div className="box-button text-center wow animate__animated animate__fadeInUp">
+            {appTitle && (
+              <a
+                className="btn btn-brand-1 hover-up"
+                href={getLinkUrl(settings.button_group_app_btn_link)}
+              >
+                {appTitle}
+              </a>
+            )}
+            {learnTitle && (
+              <a
+                className="btn btn-default laern_more_btn hover-up"
+                href={getLinkUrl(settings.button_group_learn_btn_link || settings.button_group_btn_link)}
+              >
+                {learnTitle}
+                <ArrowRightIcon />
+              </a>
+            )}
+          </div>
+        );
+      }
       const app1 = getImgUrl(settings.button_group_app_img || settings.app_img);
       const app2 = getImgUrl(settings.button_group_app_img2 || settings.app_img2);
       return (
@@ -238,15 +263,6 @@ export function ContentWidget({
           {app2 && (
             <a className="btn-app mb-15 hover-up" href={getLinkUrl(settings.button_group_app_link2)}>
               <img src={app2} alt="iori" />
-            </a>
-          )}
-          {str(settings.button_group_btn) && (
-            <a
-              className="btn btn-default mb-15 pl-10 font-sm-bold hover-up"
-              href={getLinkUrl(settings.button_group_btn_link)}
-            >
-              {str(settings.button_group_btn)}
-              <ArrowRightIcon />
             </a>
           )}
         </div>

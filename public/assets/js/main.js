@@ -232,14 +232,15 @@
         var swiper_8_items = new Swiper(this, {
             spaceBetween: 30,
             slidesPerView: 8,
-            slidesPerGroup: 3,
+            slidesPerGroup: 1,
             loop: true,
             pagination: {
                 el: ".swiper-pagination-group-8",
                 clickable: true
             },
             autoplay: {
-                delay: 10000
+                delay: 2500,
+                disableOnInteraction: false
             },
             breakpoints: {
                 1199: {

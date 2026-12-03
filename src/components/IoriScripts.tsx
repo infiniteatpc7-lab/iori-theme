@@ -58,6 +58,75 @@ export default function IoriScripts() {
         }
       }
 
+      // Re-init Swiper sliders on route navigation if not yet initialized
+      if (typeof window !== "undefined" && (window as unknown as { Swiper?: new (el: Element, opts: Record<string, unknown>) => void }).Swiper) {
+        const SwiperCtor = (window as unknown as { Swiper: new (el: Element, opts: Record<string, unknown>) => void }).Swiper;
+        document.querySelectorAll(".swiper-group-8").forEach((el) => {
+          if (!el.classList.contains("swiper-initialized")) {
+            new SwiperCtor(el, {
+              spaceBetween: 30,
+              slidesPerView: 8,
+              slidesPerGroup: 1,
+              loop: true,
+              pagination: { el: ".swiper-pagination-group-8", clickable: true },
+              autoplay: { delay: 2500, disableOnInteraction: false },
+              breakpoints: {
+                1199: { slidesPerView: 8 },
+                800: { slidesPerView: 6 },
+                600: { slidesPerView: 5 },
+                400: { slidesPerView: 4 },
+                350: { slidesPerView: 2 },
+                150: { slidesPerView: 2 },
+              },
+            });
+          }
+        });
+        document.querySelectorAll(".swiper-group-3").forEach((el) => {
+          if (!el.classList.contains("swiper-initialized")) {
+            new SwiperCtor(el, {
+              spaceBetween: 30,
+              slidesPerView: 3,
+              slidesPerGroup: 1,
+              loop: true,
+              pagination: { el: ".swiper-pagination-group-3", clickable: true },
+              autoplay: { delay: 3000, disableOnInteraction: false },
+              breakpoints: {
+                1199: { slidesPerView: 3 },
+                800: { slidesPerView: 2 },
+                400: { slidesPerView: 1 },
+                150: { slidesPerView: 1 },
+              },
+            });
+          }
+        });
+      }
+
+      // Re-run GSAP .text-anim staggered reveal (since DOMContentLoaded already fired)
+      if (typeof window !== "undefined" && window.TweenMax && window.Elastic) {
+        const textAnimEl = document.querySelector(".text-anim") as HTMLElement | null;
+        if (textAnimEl && !textAnimEl.dataset.animDone) {
+          textAnimEl.dataset.animDone = "1";
+          const raw = textAnimEl.innerText;
+          const words = raw.split(/\s+/).filter(Boolean);
+          textAnimEl.innerHTML = words
+            .map((word) => {
+              const chars = Array.from(word)
+                .map((ch) => `<div>${ch}</div>`)
+                .join("");
+              return `<span style="display:inline-block;white-space:nowrap">${chars}</span>`;
+            })
+            .join(" ");
+          const targetsDiv = textAnimEl.querySelectorAll("div");
+          window.TweenMax.staggerFromTo(
+            targetsDiv,
+            2,
+            { opacity: 0, y: 90, ease: window.Elastic.easeOut.config(1.2, 0.5) },
+            { opacity: 1, y: 0, ease: window.Elastic.easeOut.config(1.2, 0.5) },
+            0.03
+          );
+        }
+      }
+
       // Re-run GSAP .img-reveal IntersectionObserver
       if (typeof window !== "undefined" && window.gsap) {
         const revealEls = document.querySelectorAll(".img-reveal");
