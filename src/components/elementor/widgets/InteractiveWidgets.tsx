@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import postsData from "@/data/posts.json";
-import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon } from "../utils";
+import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon , SafeImg } from "../utils";
 
 export function InteractiveWidget({
   widgetType,
@@ -249,8 +249,75 @@ export function InteractiveWidget({
       );
     }
 
+    case "iori-blog-two": {
+      const allPosts = postsData as Array<{
+        title: string;
+        slug: string;
+        date: string;
+        excerpt: string;
+      }>;
+      const showCount = Number(settings.show_post || 4);
+      const visiblePosts = allPosts.slice(0, showCount > 0 ? showCount : 4);
+      const cats = ["Technology", "Marketing", "Media", "SEO"];
+
+      return (
+        <section className="section">
+          <div className="container">
+            <div className="row">
+              {visiblePosts.map((post, idx) => {
+                const plainExcerpt = (post.excerpt || "").replace(/<[^>]+>/g, "").slice(0, 110);
+                return (
+                  <div
+                    key={post.slug || idx}
+                    className="col-xl-3 col-lg-6 col-md-6 mb-30 wow animate__animated animate__fadeIn"
+                  >
+                    <div className="card-blog-grid card-blog-grid-2 hover-up">
+                      <div className="card-image img-reveal">
+                        <Link href={`/blog/${post.slug}`}>
+                          <img
+                            src={`https://jthemes.net/themes/wp/iori/wp-content/uploads/2023/05/img${(idx % 6) + 1}.png`}
+                            alt={post.title || "Iori Blog"}
+                          />
+                        </Link>
+                      </div>
+                      <div className="card-info">
+                        <Link href={`/blog/${post.slug}`}>
+                          <h6 className="blog_two_title color-brand-1">{post.title}</h6>
+                        </Link>
+                        {plainExcerpt && (
+                          <p className="blog_two_desc mt-20">{plainExcerpt}...</p>
+                        )}
+                        <div className="mt-20 d-flex align-items-center border-top pt-20">
+                          <span className="btn btn-border-brand-1 mr-15">
+                            {cats[idx % cats.length]}
+                          </span>
+                          <span className="date-post font-xs color-grey-300 mr-15">
+                            {post.date?.slice(0, 10)}
+                          </span>
+                          <span className="time-read font-xs color-grey-300">3 mins read</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {str(settings.view_more_txt) && (
+              <div className="mt-0 mb-30 text-center">
+                <a
+                  className="btn btn-white-circle font-sm-bold border-brand text-none"
+                  href={getLinkUrl(settings.view_more_link, "/blog")}
+                >
+                  {str(settings.view_more_txt)}
+                </a>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    }
+
     case "iori-blog":
-    case "iori-blog-two":
     case "iori-blog-featured": {
       const allPosts = postsData as Array<{
         title: string;
@@ -367,8 +434,44 @@ export function InteractiveWidget({
       );
     }
 
-    case "iori-newsletter":
     case "iori-newsletter-two": {
+      const bgImg = getImgUrl(settings.newsletter_two_main_img);
+      return (
+        <section className="section">
+          <div className="container">
+            <div
+              className="box-newsletter box-newsletter-2 wow animate__animated animate__fadeIn"
+              style={bgImg ? { backgroundImage: `url('${bgImg}')` } : undefined}
+            >
+              <div className="row align-items-center">
+                <div className="col-lg-6 col-md-7 m-auto text-center">
+                  <span className="subtitle wow animate__animated animate__fadeIn">
+                    {str(settings.newsletter_two_subtitle)}
+                  </span>
+                  <h2 className="title color-brand-1 mb-15 mt-5 wow animate__animated animate__fadeIn">
+                    {str(settings.newsletter_two_title)}
+                  </h2>
+                  <div
+                    className="desc wow animate__animated animate__fadeIn"
+                    dangerouslySetInnerHTML={{ __html: str(settings.newsletter_two_desc) }}
+                  />
+                  <div className="form-newsletter mt-30 wow animate__animated animate__fadeIn">
+                    <form onSubmit={(e) => e.preventDefault()}>
+                      <input type="email" placeholder="Enter your email .." />
+                      <button className="btn btn-submit-newsletter" type="submit">
+                        <ArrowRightIcon className="w-6 h-6 icon-16" />
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    case "iori-newsletter": {
       return (
         <section className="section">
           <div className="container">
@@ -378,12 +481,12 @@ export function InteractiveWidget({
                   <div className="box-image-newsletter">
                     {getImgUrl(settings.newsletter_main_img) && (
                       <div className="wow animate__animated animate__zoomIn">
-                        <img className="img-main" src={getImgUrl(settings.newsletter_main_img)} alt="iori" />
+                        <SafeImg className="img-main" src={settings.newsletter_main_img} alt="iori" />
                       </div>
                     )}
                     {getImgUrl(settings.newsletter_left_img) && (
                       <div className="shape-2 image-1">
-                        <img src={getImgUrl(settings.newsletter_left_img)} alt="iori" />
+                        <SafeImg src={settings.newsletter_left_img} alt="iori" />
                       </div>
                     )}
                   </div>
@@ -421,7 +524,7 @@ export function InteractiveWidget({
       return (
         <div className="card-member hover-up wow animate__animated animate__fadeInUp">
           <div className="card-image">
-            <img src={getImgUrl(settings.team_img || settings.member_img || settings.image)} alt="iori" />
+            <SafeImg src={settings.team_img || settings.member_img || settings.image} alt="iori" />
           </div>
           <div className="card-info">
             <h5 className="color-brand-1 mb-5">
@@ -440,7 +543,7 @@ export function InteractiveWidget({
         <div className="box-contact-info hover-up">
           {getImgUrl(settings.contact_info_img || settings.image) && (
             <div className="mb-15">
-              <img src={getImgUrl(settings.contact_info_img || settings.image)} alt="iori" />
+              <SafeImg src={settings.contact_info_img || settings.image} alt="iori" />
             </div>
           )}
           <h5 className="color-brand-1 mb-10">{str(settings.contact_info_title || settings.title)}</h5>
@@ -481,8 +584,68 @@ export function InteractiveWidget({
       );
     }
 
+    case "iori-account-box": {
+      return (
+        <section className="section mt-100">
+          <div className="container">
+            <div className="box-create-account">
+              <div className="row align-items-center">
+                <div className="col-lg-6 position-relative mb-30">
+                  <div className="box-image-account">
+                    <SafeImg className="d-block" src={settings.account_box_main_img} alt="iori" />
+                  </div>
+                  <div className="cardNumber bg-2">
+                    <div className="card-head">
+                      <span className="count">{str(settings.account_box_counter_number)}</span>
+                      <span className="quantity">{str(settings.account_box_counter_quantity)}</span>
+                    </div>
+                    <div className="card-description subject">
+                      {str(settings.account_box_counter_subject)}
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <span className="title-line line-48 wow animate__animated animate__fadeIn">
+                    {str(settings.account_box_subtitle)}
+                  </span>
+                  <h2 className="title color-brand-1 mb-20 mt-10 wow animate__animated animate__fadeIn">
+                    {str(settings.account_box_title)}
+                  </h2>
+                  <div
+                    className="desc mb-50 wow animate__animated animate__fadeIn"
+                    dangerouslySetInnerHTML={{ __html: str(settings.account_box_desc) }}
+                  />
+                  <div className="row">
+                    <div className="col-lg-6 col-sm-6 mb-30 wow animate__animated animate__fadeIn">
+                      <div className="box-image-bg-60">
+                        <SafeImg className="d-block" src={settings.account_box_self_img} alt="iori" />
+                      </div>
+                      <h6 className="color-brand-1 mb-15">{str(settings.account_box_self_title)}</h6>
+                      <div
+                        className="font-xs color-grey-500"
+                        dangerouslySetInnerHTML={{ __html: str(settings.account_box_self_desc) }}
+                      />
+                    </div>
+                    <div className="col-lg-6 col-sm-6 wow animate__animated animate__fadeIn">
+                      <div className="box-image-bg-60">
+                        <SafeImg className="d-block" src={settings.account_box_self_img2} alt="iori" />
+                      </div>
+                      <h6 className="color-brand-1 mb-15">{str(settings.account_box_self_title2)}</h6>
+                      <div
+                        className="font-xs color-grey-500"
+                        dangerouslySetInnerHTML={{ __html: str(settings.account_box_self_desc2) }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
     case "iori-register":
-    case "iori-account-box":
     case "iori-account-box-two": {
       return (
         <div className="box-register p-4 bd-rd8 border">

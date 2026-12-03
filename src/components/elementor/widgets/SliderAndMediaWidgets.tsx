@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon } from "../utils";
+import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon , SafeImg } from "../utils";
 
 export function SliderAndMediaWidget({
   widgetType,
@@ -56,27 +56,35 @@ export function SliderAndMediaWidget({
         settings.brand_item_list || settings.brand_list || settings.carousel || settings.list
       );
       const title = str(settings.brand_title);
+      const partnersList = (
+        <ul className="list-partners mb-0 wow animate__animated animate__fadeInUp">
+          {list.map((item, idx) => {
+            const src = getImgUrl(item.brand_img || item.image || item);
+            if (!src) return null;
+            return (
+              <li key={idx}>
+                <img src={src} alt="iori" />
+              </li>
+            );
+          })}
+        </ul>
+      );
+
+      if (!title) {
+        return (
+          <div className="section" style={{ padding: "65px 0" }}>
+            <div className="container">{partnersList}</div>
+          </div>
+        );
+      }
+
       return (
         <div className="section">
           <div className="box-radius-logo">
-            {title && (
-              <div className="text-center">
-                <p className="brand_title wow animate__animated animate__fadeInUp">{title}</p>
-              </div>
-            )}
-            <div>
-              <ul className="list-partners mb-0 wow animate__animated animate__fadeInUp">
-                {list.map((item, idx) => {
-                  const src = getImgUrl(item.brand_img || item.image || item);
-                  if (!src) return null;
-                  return (
-                    <li key={idx}>
-                      <img src={src} alt="iori" />
-                    </li>
-                  );
-                })}
-              </ul>
+            <div className="text-center">
+              <p className="brand_title wow animate__animated animate__fadeInUp">{title}</p>
             </div>
+            <div>{partnersList}</div>
           </div>
         </div>
       );
@@ -164,7 +172,7 @@ export function SliderAndMediaWidget({
                   <div className="card-offer hover-up">
                     {getImgUrl(item.slider_img || item.image || item) && (
                       <div className="card-image">
-                        <img src={getImgUrl(item.slider_img || item.image || item)} alt="iori" />
+                        <SafeImg src={item.slider_img || item.image || item} alt="iori" />
                       </div>
                     )}
                     {(str(item.title) || str(item.desc)) && (
@@ -183,8 +191,43 @@ export function SliderAndMediaWidget({
       );
     }
 
+    case "iori-testimonial-two": {
+      const authorImgLink = getLinkUrl(settings.testimonial_two_author_img_link);
+      const authorTitleLink = getLinkUrl(settings.testimonial_two_author_title_link);
+      const authorTitle = str(settings.testimonial_two_author_title);
+      const dept = str(settings.testimonial_two_author_department);
+      const descHtml = str(settings.testimonial_two_desc);
+      const ratingCount = parseInt(str(settings.testimonial_two_rating, "5"), 10) || 5;
+      const starUrl = getImgUrl(settings.testimonial_two_rating_star);
+
+      return (
+        <div className="card-testimonial-list">
+          <div className="d-flex align-items-center">
+            <div className="box-author mb-10">
+              <a href={authorImgLink}>
+                <SafeImg src={settings.testimonial_two_author_img} alt={authorTitle || "iori"} />
+              </a>
+              <div className="author-info">
+                <a href={authorTitleLink}>
+                  <span className="author-name font-md-bold color-brand-1">{authorTitle}</span>
+                </a>
+                <span className="department font-xs color-grey-500">{dept}</span>
+              </div>
+            </div>
+            {starUrl && (
+              <div className="rating text-end">
+                {Array.from({ length: ratingCount }).map((_, i) => (
+                  <img key={i} src={starUrl} alt="star" />
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="desc" dangerouslySetInnerHTML={{ __html: descHtml }} />
+        </div>
+      );
+    }
+
     case "iori-testimonial":
-    case "iori-testimonial-two":
     case "iori-testimonial-three":
     case "iori-testimonial-four": {
       const items = arr(settings.testimonial_list || settings.list);

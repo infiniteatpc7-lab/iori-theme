@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon } from "../utils";
+import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, SafeImg } from "../utils";
 
 function SignupMiniForm() {
   return (
@@ -137,13 +137,13 @@ export function BannerWidget({
       return (
         <section className="section banner-3">
           <div className="container">
-            <div className="banner-1">
+            <div className="banner-1" style={{ paddingTop: "40px", paddingBottom: "40px" }}>
               <div className="row align-items-end">
-                <div className="col-lg-6 pt-80 pb-50">
+                <div className="col-lg-6 pt-0 pb-0">
                   <span className="title-line line-48 wow animate__animated animate__fadeInUp" data-wow-delay=".0s">
                     {str(settings.banner_three_subtitle)}
                   </span>
-                  <h1 className="banner_three_title mb-20 mt-15 wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
+                  <h1 className="banner_three_title color-brand-1 mb-20 mt-15 wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
                     {str(settings.banner_three_title)}
                   </h1>
                   <div className="box-button-video wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
@@ -154,21 +154,31 @@ export function BannerWidget({
                       {str(settings.banner_three_play_btn_text)}
                     </a>
                   </div>
-                  <div className="mt-40 d-flex">
-                    <div className="wow animate__animated animate__zoomIn" data-wow-delay=".0s">
-                      <img className="img-banner-1 mr-15" src={getImgUrl(settings.banner_three_chart_img1)} alt="iori" />
+                  <div className="mt-40 d-flex align-items-end">
+                    <div className="img-banner-1 mr-15 wow animate__animated animate__zoomIn" data-wow-delay=".0s">
+                      <SafeImg
+                        className="w-100"
+                        style={{ height: "191px", objectFit: "contain", objectPosition: "left bottom" }}
+                        src={settings.banner_three_chart_img1}
+                        alt="iori"
+                      />
                     </div>
-                    <div className="wow animate__animated animate__zoomIn" data-wow-delay=".2s">
-                      <img className="img-banner-2" src={getImgUrl(settings.banner_three_chart_img2)} alt="iori" />
+                    <div className="img-banner-2 wow animate__animated animate__zoomIn" data-wow-delay=".2s">
+                      <SafeImg
+                        className="w-100"
+                        style={{ height: "191px", objectFit: "contain", objectPosition: "left bottom" }}
+                        src={settings.banner_three_chart_img2}
+                        alt="iori"
+                      />
                     </div>
                   </div>
                 </div>
                 <div className="col-lg-6 d-none d-lg-block position-relative">
                   <div className="box-image-main wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-                    <img className="image-banner-main d-block" src={getImgUrl(settings.banner_three_bg_img)} alt="iori" />
+                    <SafeImg className="image-banner-main d-block" src={settings.banner_three_bg_img} alt="iori" />
                   </div>
                   <div className="box-chart">
-                    <img className="image-chart shape-1" src={getImgUrl(settings.banner_three_chart_img3)} alt="iori" />
+                    <SafeImg className="image-chart shape-1" src={settings.banner_three_chart_img3} alt="iori" />
                   </div>
                 </div>
               </div>
@@ -202,7 +212,7 @@ export function BannerWidget({
               </div>
               <div className="box-video-banner">
                 <div className="image-banner-5 wow animate__animated animate__fadeIn">
-                  <img src={getImgUrl(settings.banner_four_bg_img)} alt="iori" />
+                  <SafeImg src={settings.banner_four_bg_img} alt="iori" />
                   <a
                     className="btn btn-play-center popup-youtube"
                     href={getLinkUrl(settings.banner_four_play_btn_link)}
@@ -226,7 +236,7 @@ export function BannerWidget({
                             <div className="card-image">
                               <a href={getLinkUrl(settings.banner_four_box1_img_link)}>
                                 <div className="box-image">
-                                  <img src={getImgUrl(settings.banner_four_box1_img)} alt="iori" />
+                                  <SafeImg src={settings.banner_four_box1_img} alt="iori" />
                                 </div>
                               </a>
                             </div>
@@ -248,7 +258,7 @@ export function BannerWidget({
                             <div className="card-image">
                               <a href={getLinkUrl(settings.banner_four_box2_img_link)}>
                                 <div className="box-image">
-                                  <img src={getImgUrl(settings.banner_four_box2_img)} alt="iori" />
+                                  <SafeImg src={settings.banner_four_box2_img} alt="iori" />
                                 </div>
                               </a>
                             </div>
@@ -352,7 +362,7 @@ export function BannerWidget({
                       <div className="box-authors">
                         {authors.map((a, idx) => (
                           <span key={idx} className="item-author">
-                            <img src={getImgUrl(a.banner_six_author_thumb)} alt="iori" />
+                            <SafeImg src={a.banner_six_author_thumb} alt="iori" />
                           </span>
                         ))}
                         <span className="item-author">
@@ -376,14 +386,14 @@ export function BannerWidget({
                 <div className="col-xl-6 d-none d-xl-block h-100">
                   <div className="box-banner-7">
                     <div className="banner-7-img-1 scroll-1 wow animate__animated animate__fadeIn" data-wow-delay=".0s">
-                      <img src={getImgUrl(settings.banner_six_scroll_img1)} alt="iori" />
-                      <img src={getImgUrl(settings.banner_six_scroll_img2)} alt="iori" />
-                      <img src={getImgUrl(settings.banner_six_scroll_img3)} alt="iori" />
+                      <SafeImg src={settings.banner_six_scroll_img1} alt="iori" />
+                      <SafeImg src={settings.banner_six_scroll_img2} alt="iori" />
+                      <SafeImg src={settings.banner_six_scroll_img3} alt="iori" />
                     </div>
                     <div className="banner-7-img-2 scroll-2 wow animate__animated animate__fadeIn" data-wow-delay=".4s">
-                      <img src={getImgUrl(settings.banner_six_scroll_img4)} alt="iori" />
-                      <img src={getImgUrl(settings.banner_six_scroll_img5)} alt="iori" />
-                      <img src={getImgUrl(settings.banner_six_scroll_img6)} alt="iori" />
+                      <SafeImg src={settings.banner_six_scroll_img4} alt="iori" />
+                      <SafeImg src={settings.banner_six_scroll_img5} alt="iori" />
+                      <SafeImg src={settings.banner_six_scroll_img6} alt="iori" />
                     </div>
                   </div>
                 </div>
@@ -421,10 +431,10 @@ export function BannerWidget({
                     />
                     <div className="text-center wow animate__animated animate__fadeInUp" data-wow-delay=".6s">
                       <a href={getLinkUrl(settings.banner_seven_app_img_link)}>
-                        <img className="mr-10" src={getImgUrl(settings.banner_seven_app_img)} alt="iori" />
+                        <SafeImg className="mr-10" src={settings.banner_seven_app_img} alt="iori" />
                       </a>
                       <a href={getLinkUrl(settings.banner_seven_app_img2_link)}>
-                        <img src={getImgUrl(settings.banner_seven_app_img2)} alt="iori" />
+                        <SafeImg src={settings.banner_seven_app_img2} alt="iori" />
                       </a>
                     </div>
                   </div>
@@ -439,7 +449,7 @@ export function BannerWidget({
                       <div key={idx} className="swiper-slide">
                         <div className="card-member-2 mb-30">
                           <div className="card-image">
-                            <img src={getImgUrl(item.banner_seven_author_image)} alt="iori" />
+                            <SafeImg src={item.banner_seven_author_image} alt="iori" />
                           </div>
                           <div className="card-info">
                             <a className="slide_item_title" href={getLinkUrl(item.banner_seven_author_name_link)}>
@@ -450,17 +460,17 @@ export function BannerWidget({
                               <div className="list-socials mt-0">
                                 {getImgUrl(item.banner_seven_first_social) && (
                                   <a href={getLinkUrl(item.banner_seven_first_social_link)} className="icon-socials">
-                                    <img src={getImgUrl(item.banner_seven_first_social)} alt="social" />
+                                    <SafeImg src={item.banner_seven_first_social} alt="social" />
                                   </a>
                                 )}
                                 {getImgUrl(item.banner_seven_second_social) && (
                                   <a href={getLinkUrl(item.banner_seven_second_social_link)} className="icon-socials">
-                                    <img src={getImgUrl(item.banner_seven_second_social)} alt="social" />
+                                    <SafeImg src={item.banner_seven_second_social} alt="social" />
                                   </a>
                                 )}
                                 {getImgUrl(item.banner_seven_third_social) && (
                                   <a href={getLinkUrl(item.banner_seven_third_social_link)} className="icon-socials">
-                                    <img src={getImgUrl(item.banner_seven_third_social)} alt="social" />
+                                    <SafeImg src={item.banner_seven_third_social} alt="social" />
                                   </a>
                                 )}
                               </div>
@@ -526,7 +536,7 @@ export function BannerWidget({
                     <div className="box-authors">
                       {authors.map((a, idx) => (
                         <span key={idx} className="item-author">
-                          <img src={getImgUrl(a.banner_eight_author_thumb)} alt="iori" />
+                          <SafeImg src={a.banner_eight_author_thumb} alt="iori" />
                         </span>
                       ))}
                       <span className="item-author">
@@ -548,7 +558,7 @@ export function BannerWidget({
                 </div>
               </div>
               <div className="box-image-banner-9 wow animate__animated animate__fadeIn">
-                <img src={getImgUrl(settings.banner_eight_bottom_thumb)} alt="iori" />
+                <SafeImg src={settings.banner_eight_bottom_thumb} alt="iori" />
               </div>
               <div className="box-ticks">
                 <div className="row">
@@ -603,10 +613,10 @@ export function BannerWidget({
                                   />
                                   <div className="mt-30 d-flex wow animate__animated animate__fadeIn" data-wow-delay=".4s">
                                     <a href={getLinkUrl(item.banner_nine_app_img_link)}>
-                                      <img className="mr-10" src={getImgUrl(item.banner_nine_app_img)} alt="iori" />
+                                      <SafeImg className="mr-10" src={item.banner_nine_app_img} alt="iori" />
                                     </a>
                                     <a href={getLinkUrl(item.banner_nine_app_img2_link)}>
-                                      <img src={getImgUrl(item.banner_nine_app_img2)} alt="iori" />
+                                      <SafeImg src={item.banner_nine_app_img2} alt="iori" />
                                     </a>
                                   </div>
                                 </div>
@@ -650,10 +660,10 @@ export function BannerWidget({
                 />
                 <div className="wow animate__animated animate__fadeIn" data-wow-delay=".6s">
                   <a href={getLinkUrl(settings.banner_ten_app_img_link)}>
-                    <img className="mr-10" src={getImgUrl(settings.banner_ten_app_img)} alt="iori" />
+                    <SafeImg className="mr-10" src={settings.banner_ten_app_img} alt="iori" />
                   </a>
                   <a href={getLinkUrl(settings.banner_ten_app_img2_link)}>
-                    <img src={getImgUrl(settings.banner_ten_app_img2)} alt="iori" />
+                    <SafeImg src={settings.banner_ten_app_img2} alt="iori" />
                   </a>
                 </div>
               </div>
@@ -692,10 +702,10 @@ export function BannerWidget({
                   </div>
                   <div className="box-button mt-20 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
                     <a className="btn-app mb-15 hover-up" href={getLinkUrl(settings.banner_eleven_app_img_link)}>
-                      <img src={getImgUrl(settings.banner_eleven_app_img)} alt="iori" />
+                      <SafeImg src={settings.banner_eleven_app_img} alt="iori" />
                     </a>
                     <a className="btn-app mb-15 hover-up" href={getLinkUrl(settings.banner_eleven_app_img2_link)}>
-                      <img src={getImgUrl(settings.banner_eleven_app_img2)} alt="iori" />
+                      <SafeImg src={settings.banner_eleven_app_img2} alt="iori" />
                     </a>
                     <a
                       className="btn btn-default mb-15 pl-10 font-sm-bold hover-up"
@@ -747,10 +757,10 @@ export function BannerWidget({
                   </div>
                   <div className="box-button mt-20 wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
                     <a className="btn-app mb-15 hover-up" href={getLinkUrl(settings.banner_twelve_app_img_link)}>
-                      <img src={getImgUrl(settings.banner_twelve_app_img)} alt="iori" />
+                      <SafeImg src={settings.banner_twelve_app_img} alt="iori" />
                     </a>
                     <a className="btn-app mb-15 hover-up" href={getLinkUrl(settings.banner_twelve_app_img2_link)}>
-                      <img src={getImgUrl(settings.banner_twelve_app_img2)} alt="iori" />
+                      <SafeImg src={settings.banner_twelve_app_img2} alt="iori" />
                     </a>
                     <a
                       className="btn btn-default mb-15 pl-10 font-sm-bold hover-up"
@@ -806,7 +816,7 @@ export function BannerWidget({
                   dangerouslySetInnerHTML={{ __html: str(settings.banner_thirteen_desc) }}
                 />
                 <div className="box-image-head mt-50 mb-50">
-                  <img className="bd-rd8" src={getImgUrl(settings.banner_thirteen_img)} alt="iori" />
+                  <SafeImg className="bd-rd8" src={settings.banner_thirteen_img} alt="iori" />
                 </div>
               </div>
             </div>
@@ -844,10 +854,10 @@ export function BannerWidget({
                   </div>
                   <div className="box-button mt-20">
                     <a href={getLinkUrl(settings.banner_fourteen_app_img_link)} className="btn-app mb-15 hover-up">
-                      <img src={getImgUrl(settings.banner_fourteen_app_img)} alt="iori" />
+                      <SafeImg src={settings.banner_fourteen_app_img} alt="iori" />
                     </a>
                     <a href={getLinkUrl(settings.banner_fourteen_app_img2_link)} className="btn-app mb-15 hover-up">
-                      <img src={getImgUrl(settings.banner_fourteen_app_img2)} alt="iori" />
+                      <SafeImg src={settings.banner_fourteen_app_img2} alt="iori" />
                     </a>
                     <a href="/contact" className="btn btn-default mb-15 pl-10 font-sm-bold hover-up">
                       {str(settings.banner_fourteen_btn)}
@@ -857,7 +867,7 @@ export function BannerWidget({
                 </div>
                 <div className="col-lg-5 d-none d-lg-block">
                   <div className="box-banner-contact">
-                    <img src={getImgUrl(settings.banner_fourteen_bg_img)} alt="iori" />
+                    <SafeImg src={settings.banner_fourteen_bg_img} alt="iori" />
                   </div>
                 </div>
               </div>
@@ -868,6 +878,9 @@ export function BannerWidget({
     }
 
     case "iori-service-banner": {
+      const bgImg = getImgUrl(
+        settings.service_banner_bg_img || settings.service_banner_img || settings.image
+      );
       return (
         <section className="section banner-service bg-grey-60 position-relative">
           <div className="box-banner-abs">
@@ -895,11 +908,7 @@ export function BannerWidget({
             <div className="col-xxl-6 col-xl-6 col-lg-6 pr-0">
               <div className="d-none d-xxl-block pl-70">
                 <div className="img-reveal">
-                  <img
-                    className="w-100 d-block"
-                    src={getImgUrl(settings.service_banner_img || settings.image)}
-                    alt="iori"
-                  />
+                  <SafeImg className="w-100 d-block rounded-0" src={bgImg} alt="iori" />
                 </div>
               </div>
             </div>

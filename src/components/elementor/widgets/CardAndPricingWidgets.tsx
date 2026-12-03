@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, CheckIcon } from "../utils";
+import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, CheckIcon , SafeImg } from "../utils";
 
 export function CardAndPricingWidget({
   widgetType,
@@ -48,11 +48,15 @@ export function CardAndPricingWidget({
         <div className="wow animate__animated animate__fadeIn">
           <div className="card-offer card-we-do hover-up">
             <div className="card-image">
-              <img src={getImgUrl(settings.card_two_img)} alt="iori" />
+              <SafeImg src={settings.card_two_img} alt="iori" />
             </div>
             <div className="card-info">
-              <h4 className="mb-10 mt-0">
-                <a href={getLinkUrl(settings.card_two_title_link)} className="card_two_title color-brand-1">
+              <h4 className="color-brand-1 mb-10 mt-0">
+                <a
+                  href={getLinkUrl(settings.card_two_title_link)}
+                  className="card_two_title color-brand-1"
+                  style={{ color: "#024430" }}
+                >
                   {str(settings.card_two_title)}
                 </a>
               </h4>
@@ -79,7 +83,7 @@ export function CardAndPricingWidget({
       return (
         <div className="card-offer card-we-do-2 hover-up">
           <div className="card-image">
-            <img src={getImgUrl(settings.card_three_img || settings.card_img)} alt="iori" />
+            <SafeImg src={settings.card_three_img || settings.card_img} alt="iori" />
           </div>
           <div className="card-info">
             <h4 className="color-brand-1 mb-10">{str(settings.card_three_title || settings.card_title)}</h4>
@@ -136,7 +140,7 @@ export function CardAndPricingWidget({
         <div className="card-small card-small-2 hover-up">
           <div className="card-image">
             <div className="box-image">
-              <img src={getImgUrl(settings.card_small_img || settings.image)} alt="iori" />
+              <SafeImg src={settings.card_small_img || settings.image} alt="iori" />
             </div>
           </div>
           <div className="card-info">
@@ -201,7 +205,6 @@ export function CardAndPricingWidget({
       const cards = arr(settings.price_two_card_list);
       const monthlyLabel = str(settings.price_two_monthly_tab, "Monthly");
       const yearlyLabel = str(settings.price_two_yearly_tab, "Yearly");
-      const colClass = str(settings.price_table_col, "col-xl-4");
       const tableStyle = str(settings.price_table_style, "style1");
       const activeType =
         priceTab === "monthly" ? monthlyLabel.toLowerCase() : yearlyLabel.toLowerCase();
@@ -210,6 +213,10 @@ export function CardAndPricingWidget({
       )
         ? cards.filter((c) => str(c.price_two_card_type).toLowerCase() === activeType)
         : cards;
+      const colClass = str(
+        settings.price_table_col,
+        filteredCards.length === 4 ? "col-xl-3" : "col-xl-4"
+      );
 
       return (
         <section className="section">
@@ -321,7 +328,7 @@ export function CardAndPricingWidget({
           <div className="card-image-plan">
             {getImgUrl(settings.price_plan_thumb) && (
               <div className="icon-plan">
-                <img src={getImgUrl(settings.price_plan_thumb)} alt="iori" />
+                <SafeImg src={settings.price_plan_thumb} alt="iori" />
               </div>
             )}
             <div className="info-plan">
@@ -356,8 +363,41 @@ export function CardAndPricingWidget({
       );
     }
 
+    case "iori-counter-two": {
+      const list = arr(settings.counter_two_list);
+      return (
+        <section className="section">
+          <div className="container">
+            <div className="row">
+              <div className="col-xl-4 col-lg-3">
+                <h3 className="counter_title color-brand-1 mb-20 wow animate__animated animate__fadeIn">
+                  {str(settings.counter_two_title)}
+                </h3>
+              </div>
+              <div className="col-xl-8 col-lg-9">
+                <div className="row">
+                  {list.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="col-lg-3 col-md-3 col-sm-6 col-6 text-lg-end text-center mb-20"
+                    >
+                      <h2 className="counter_number_content color-brand-1">
+                        <span className="counter">{str(item.counter_two_number)}</span>
+                        <span className="quantity">{str(item.counter_two_quantity)}</span>
+                      </h2>
+                      <p className="subject">{str(item.counter_two_subject)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="border-bottom mt-70"></div>
+        </section>
+      );
+    }
+
     case "iori-counter":
-    case "iori-counter-two":
     case "iori-counter-three":
     case "iori-counter-four": {
       return (

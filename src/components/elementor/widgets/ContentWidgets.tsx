@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, CheckIcon } from "../utils";
+import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, CheckIcon , SafeImg } from "../utils";
 
 export function ContentWidget({
   widgetType,
@@ -147,7 +147,7 @@ export function ContentWidget({
       return (
         <div className="box-author wow animate__animated animate__fadeIn" data-wow-delay=".6s">
           <a href={getLinkUrl(settings.content_box_three_img_link)}>
-            <img src={getImgUrl(settings.content_box_three_img)} alt="iori" />
+            <SafeImg src={settings.content_box_three_img} alt="iori" />
           </a>
           <div className="author-info">
             <a href={getLinkUrl(settings.content_box_three_title_link)}>
@@ -202,11 +202,14 @@ export function ContentWidget({
     }
 
     case "iori-video-popup-two": {
+      const link = getLinkUrl(settings.video_popup_two_link || settings.video_link);
       return (
-        <div className="box-video-popup-two text-center">
-          <a
-            className="btn btn-play-center popup-youtube"
-            href={getLinkUrl(settings.video_link)}
+        <div className="item-video wow animate__animated animate__fadeIn">
+          <a className="btn btn-play-center popup-youtube" href={link} />
+          <SafeImg
+            className="bd-rd4"
+            src={settings.video_popup_two_img || settings.image}
+            alt="iori"
           />
         </div>
       );

@@ -42,6 +42,22 @@ export function arr(val: unknown): Record<string, unknown>[] {
   return Array.isArray(val) ? (val as Record<string, unknown>[]) : [];
 }
 
+export function SafeImg({
+  src,
+  alt = "iori",
+  className,
+  style,
+}: {
+  src: unknown;
+  alt?: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const url = typeof src === "string" ? src : getImgUrl(src);
+  if (!url) return null;
+  return <img src={url} alt={alt} className={className} style={style} />;
+}
+
 export function ArrowRightIcon({ className = "w-6 h-6 icon-16 ml-5" }: { className?: string }) {
   return (
     <svg

@@ -106,3 +106,16 @@ ul.list-blogs {
   flex: 1;
   min-width: 0;
 }
+
+@media (min-width: 1200px) {
+  .box-radius-logo .list-partners {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  .box-radius-logo .list-partners li {
+    padding: 10px 8px !important;
+    min-width: auto !important;
+  }
+}
