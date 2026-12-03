@@ -1,0 +1,101 @@
+.container {
+  max-width: 1140px !important;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.elementor-section {
+  position: relative;
+  width: 100%;
+}
+
+.elementor-section > .elementor-container {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: auto;
+  margin-left: auto;
+  position: relative;
+}
+
+.elementor-section-boxed > .elementor-container {
+  max-width: 1140px;
+  padding-right: 12px;
+  padding-left: 12px;
+}
+
+.elementor-section-full_width > .elementor-container {
+  max-width: 100%;
+  width: 100%;
+}
+
+.elementor-column {
+  position: relative;
+  min-height: 1px;
+  display: flex;
+  flex-direction: column;
+}
+
+.elementor-widget-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.elementor-section:not(.elementor-gap-no)
+  > .elementor-container
+  > .elementor-column
+  > .elementor-widget-wrap {
+  padding: 10px;
+}
+
+.elementor-widget {
+  position: relative;
+  width: 100%;
+}
+
+.elementor-hidden-desktop {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .elementor-column {
+    width: 100% !important;
+  }
+  .elementor-hidden-desktop {
+    display: block;
+  }
+}
+
+.elementor-align-center {
+  text-align: center;
+}
+.elementor-align-left {
+  text-align: left;
+}
+.elementor-align-right {
+  text-align: right;
+}
+
+.elementor-image img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+
+ul.list-ticks,
+ul.list-blogs {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+.form-newsletter form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.form-newsletter form input {
+  flex: 1;
+  min-width: 0;
+}

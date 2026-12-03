@@ -1,0 +1,260 @@
+"use client";
+
+import React from "react";
+import { str, getImgUrl, getLinkUrl, arr, ArrowRightIcon, CheckIcon } from "../utils";
+
+export function CardAndPricingWidget({
+  widgetType,
+  settings,
+}: {
+  widgetType: string;
+  settings: Record<string, unknown>;
+}) {
+  switch (widgetType) {
+    case "iori-card": {
+      const cardImg = getImgUrl(settings.card_img);
+      return (
+        <div className="wow animate__animated animate__fadeInUp">
+          <div className="card-offer hover-up">
+            {cardImg && (
+              <div className="card-image">
+                <img src={cardImg} alt="iori" />
+              </div>
+            )}
+            <div className="card-info">
+              <h4 className="card_title color-brand-1 mb-15">{str(settings.card_title)}</h4>
+              <div
+                className="card_desc mb-15"
+                dangerouslySetInnerHTML={{ __html: str(settings.card_desc) }}
+              />
+              <div className="box-button-offer">
+                <a
+                  href={getLinkUrl(settings.card_btn_link)}
+                  className="btn btn-default font-sm-bold pl-0 color-brand-1"
+                >
+                  {str(settings.card_btn)}
+                  <ArrowRightIcon />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "iori-card-two": {
+      return (
+        <div className="wow animate__animated animate__fadeIn">
+          <div className="card-offer card-we-do hover-up">
+            <div className="card-image">
+              <img src={getImgUrl(settings.card_two_img)} alt="iori" />
+            </div>
+            <div className="card-info">
+              <h4 className="mb-10 mt-0">
+                <a href={getLinkUrl(settings.card_two_title_link)} className="card_two_title color-brand-1">
+                  {str(settings.card_two_title)}
+                </a>
+              </h4>
+              <div
+                className="card_two_desc mb-5"
+                dangerouslySetInnerHTML={{ __html: str(settings.card_two_desc) }}
+              />
+              <div className="box-button-offer">
+                <a
+                  href={getLinkUrl(settings.card_two_btn_link)}
+                  className="btn btn-default font-sm-bold pl-0 color-brand-1"
+                >
+                  {str(settings.card_two_btn)}
+                  <ArrowRightIcon />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    case "iori-card-three": {
+      return (
+        <div className="card-offer card-we-do-2 hover-up">
+          <div className="card-image">
+            <img src={getImgUrl(settings.card_three_img || settings.card_img)} alt="iori" />
+          </div>
+          <div className="card-info">
+            <h4 className="color-brand-1 mb-10">{str(settings.card_three_title || settings.card_title)}</h4>
+            <p className="font-md color-grey-500 mb-15">
+              {str(settings.card_three_desc || settings.card_desc)}
+            </p>
+            <a href={getLinkUrl(settings.card_three_btn_link || settings.card_btn_link)} className="btn btn-default font-sm-bold pl-0 color-brand-1">
+              {str(settings.card_three_btn || settings.card_btn || "Learn More")}
+              <ArrowRightIcon />
+            </a>
+          </div>
+        </div>
+      );
+    }
+
+    case "iori-card-four":
+    case "iori-card-six":
+    case "iori-card-seven": {
+      const title = str(
+        settings.card_four_title ||
+          settings.card_six_title ||
+          settings.card_seven_title ||
+          settings.card_title
+      );
+      const desc = str(
+        settings.card_four_desc ||
+          settings.card_six_desc ||
+          settings.card_seven_desc ||
+          settings.card_desc
+      );
+      const img = getImgUrl(
+        settings.card_four_img ||
+          settings.card_six_img ||
+          settings.card_seven_img ||
+          settings.card_img
+      );
+      return (
+        <div className="card-offer hover-up wow animate__animated animate__fadeInUp">
+          {img && (
+            <div className="card-image">
+              <img src={img} alt="iori" />
+            </div>
+          )}
+          <div className="card-info">
+            <h4 className="color-brand-1 mb-10">{title}</h4>
+            <div className="font-md color-grey-500" dangerouslySetInnerHTML={{ __html: desc }} />
+          </div>
+        </div>
+      );
+    }
+
+    case "iori-card-small": {
+      return (
+        <div className="card-small card-small-2 hover-up">
+          <div className="card-image">
+            <div className="box-image">
+              <img src={getImgUrl(settings.card_small_img || settings.image)} alt="iori" />
+            </div>
+          </div>
+          <div className="card-info">
+            <h6 className="color-brand-1 mb-10">{str(settings.card_small_title || settings.title)}</h6>
+            <div
+              className="font-sm color-grey-500"
+              dangerouslySetInnerHTML={{ __html: str(settings.card_small_desc || settings.desc) }}
+            />
+          </div>
+        </div>
+      );
+    }
+
+    case "iori-price": {
+      const list = arr(settings.price_plan_lists);
+      const thumb = getImgUrl(settings.price_plan_thumb);
+      return (
+        <section className="section bg-plan">
+          <div className="card-plan hover-up">
+            <div className="card-image-plan">
+              {thumb && (
+                <div className="icon-plan">
+                  <img src={thumb} alt="iori" />
+                </div>
+              )}
+              <div className="info-plan">
+                <h4 className="color-brand-1 my-0">{str(settings.price_plan_title)}</h4>
+                <p className="subtitle color-grey-400 mb-0">{str(settings.price_plan_subtitle)}</p>
+              </div>
+            </div>
+            <div className="box-day-trial">
+              <span className="price color-brand-1">{str(settings.price_plan_number)}</span>
+              <span className="duration">{str(settings.price_plan_duration)}</span>
+              <br />
+              <span className="bill">{str(settings.price_plan_bill)}</span>
+            </div>
+            <div className="mt-30 mb-30">
+              <ul className="list-ticks list-ticks-2">
+                {list.map((item, idx) => (
+                  <li key={idx} className="d-flex">
+                    <CheckIcon className={`w-6 h-6 icon-16 ${str(item.price_plan_item_icon)}`} />
+                    <span dangerouslySetInnerHTML={{ __html: str(item.price_plan_item_list) }} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-20">
+              <a
+                className="btn btn-brand-1-full hover-up"
+                href={getLinkUrl(settings.price_plan_btn_link)}
+              >
+                {str(settings.price_plan_btn)}
+                <ArrowRightIcon className="w-6 h-6 icon-16 ml-10" />
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    case "iori-price-two":
+    case "iori-price-table": {
+      const list = arr(settings.price_plan_lists || settings.list);
+      return (
+        <div className="card-plan card-plan-2 hover-up">
+          <div className="card-image-plan">
+            {getImgUrl(settings.price_plan_thumb) && (
+              <div className="icon-plan">
+                <img src={getImgUrl(settings.price_plan_thumb)} alt="iori" />
+              </div>
+            )}
+            <div className="info-plan">
+              <h4 className="color-brand-1 my-0">{str(settings.price_plan_title || settings.title)}</h4>
+              <p className="subtitle color-grey-400 mb-0">{str(settings.price_plan_subtitle || settings.subtitle)}</p>
+            </div>
+          </div>
+          <div className="box-day-trial">
+            <span className="price color-brand-1">{str(settings.price_plan_number || settings.price)}</span>
+            <span className="duration">{str(settings.price_plan_duration || settings.duration)}</span>
+          </div>
+          <div className="mt-30 mb-30">
+            <ul className="list-ticks list-ticks-2">
+              {list.map((item, idx) => (
+                <li key={idx} className="d-flex">
+                  <CheckIcon />
+                  <span>{str(item.price_plan_item_list || item.title)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-20">
+            <a
+              className="btn btn-brand-1-full hover-up"
+              href={getLinkUrl(settings.price_plan_btn_link || settings.btn_link)}
+            >
+              {str(settings.price_plan_btn || settings.btn_text || "Get Started")}
+              <ArrowRightIcon className="w-6 h-6 icon-16 ml-10" />
+            </a>
+          </div>
+        </div>
+      );
+    }
+
+    case "iori-counter":
+    case "iori-counter-two":
+    case "iori-counter-three":
+    case "iori-counter-four": {
+      return (
+        <div className="counter_content">
+          <h2 className="mb-0">
+            <span className="count number">{str(settings.counter_number || settings.number || "100")}</span>
+            <span className="quantity">{str(settings.counter_quantity || settings.quantity || "+")}</span>
+          </h2>
+          <p className="subject">{str(settings.counter_subject || settings.subject || settings.title)}</p>
+        </div>
+      );
+    }
+
+    default:
+      return null;
+  }
+}
