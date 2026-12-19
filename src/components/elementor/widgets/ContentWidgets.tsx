@@ -61,6 +61,10 @@ export function ContentWidget({
     case "iori-content": {
       const items = arr(settings.content_item_list);
       const cat = str(settings.content_category);
+      const titleSize = Number(
+        (settings.content_title_typography_font_size as { size?: number | string } | undefined)?.size || 0
+      );
+      const TitleTag = titleSize >= 44 ? "h2" : "h3";
       return (
         <div className="project-revert">
           {cat && (
@@ -68,9 +72,9 @@ export function ContentWidget({
               {cat}
             </span>
           )}
-          <h3 className="color-brand-1 mt-10 mb-15 wow animate__animated animate__fadeInUp">
+          <TitleTag className="color-brand-1 mt-10 mb-15 wow animate__animated animate__fadeInUp">
             {str(settings.content_title)}
-          </h3>
+          </TitleTag>
           <div
             className="desc wow animate__animated animate__fadeInUp"
             dangerouslySetInnerHTML={{ __html: str(settings.content_desc) }}

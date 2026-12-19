@@ -620,7 +620,7 @@ export function InteractiveWidget({
                       <div className="box-image-bg-60">
                         <SafeImg className="d-block" src={settings.account_box_self_img} alt="iori" />
                       </div>
-                      <h6 className="color-brand-1 mb-15">{str(settings.account_box_self_title)}</h6>
+                      <h6 className="color-brand-1 mt-10 mb-15">{str(settings.account_box_self_title)}</h6>
                       <div
                         className="font-xs color-grey-500"
                         dangerouslySetInnerHTML={{ __html: str(settings.account_box_self_desc) }}
@@ -630,7 +630,7 @@ export function InteractiveWidget({
                       <div className="box-image-bg-60">
                         <SafeImg className="d-block" src={settings.account_box_self_img2} alt="iori" />
                       </div>
-                      <h6 className="color-brand-1 mb-15">{str(settings.account_box_self_title2)}</h6>
+                      <h6 className="color-brand-1 mt-10 mb-15">{str(settings.account_box_self_title2)}</h6>
                       <div
                         className="font-xs color-grey-500"
                         dangerouslySetInnerHTML={{ __html: str(settings.account_box_self_desc2) }}

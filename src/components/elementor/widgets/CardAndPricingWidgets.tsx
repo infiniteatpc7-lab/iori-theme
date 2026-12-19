@@ -80,20 +80,32 @@ export function CardAndPricingWidget({
     }
 
     case "iori-card-three": {
+      const bg = str(settings.card_three_option_bg);
       return (
-        <div className="card-offer card-we-do-2 hover-up">
-          <div className="card-image">
-            <SafeImg src={settings.card_three_img || settings.card_img} alt="iori" />
-          </div>
-          <div className="card-info">
-            <h4 className="color-brand-1 mb-10">{str(settings.card_three_title || settings.card_title)}</h4>
-            <p className="font-md color-grey-500 mb-15">
-              {str(settings.card_three_desc || settings.card_desc)}
-            </p>
-            <a href={getLinkUrl(settings.card_three_btn_link || settings.card_btn_link)} className="btn btn-default font-sm-bold pl-0 color-brand-1">
-              {str(settings.card_three_btn || settings.card_btn || "Learn More")}
-              <ArrowRightIcon />
-            </a>
+        <div
+          className="card-offer-style-2 card-left hover-up"
+          style={bg ? { backgroundColor: bg } : undefined}
+        >
+          <div className="card-offer" style={{ border: "0px" }}>
+            <div className="card-image">
+              <SafeImg src={settings.card_three_img || settings.card_img} alt="iori" />
+            </div>
+            <div className="card-info">
+              <h4 className="color-brand-1 mb-10">{str(settings.card_three_title || settings.card_title)}</h4>
+              <div
+                className="font-md color-grey-500 mb-15"
+                dangerouslySetInnerHTML={{ __html: str(settings.card_three_desc || settings.card_desc) }}
+              />
+              <div className="box-button-offer">
+                <a
+                  href={getLinkUrl(settings.card_three_btn_link || settings.card_btn_link)}
+                  className="btn btn-default font-sm-bold pl-0 color-brand-1"
+                >
+                  {str(settings.card_three_btn || settings.card_btn || "Learn More")}
+                  <ArrowRightIcon />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       );
@@ -136,19 +148,28 @@ export function CardAndPricingWidget({
     }
 
     case "iori-card-small": {
+      const link = getLinkUrl(settings.card_small_title_link || settings.card_small_img_link || "#");
+      const title = str(settings.card_small_title || settings.title);
+      const desc = str(settings.card_small_desc || settings.desc);
       return (
-        <div className="card-small card-small-2 hover-up">
+        <div className="card-small hover-up">
           <div className="card-image">
-            <div className="box-image">
-              <SafeImg src={settings.card_small_img || settings.image} alt="iori" />
-            </div>
+            <a href={link}>
+              <div className="box-image">
+                <SafeImg src={settings.card_small_img || settings.image} alt={title || "iori"} />
+              </div>
+            </a>
           </div>
           <div className="card-info">
-            <h6 className="color-brand-1 mb-10">{str(settings.card_small_title || settings.title)}</h6>
-            <div
-              className="font-sm color-grey-500"
-              dangerouslySetInnerHTML={{ __html: str(settings.card_small_desc || settings.desc) }}
-            />
+            <a href={link}>
+              <h6 className="color-brand-1 mb-10 icon-up">{title}</h6>
+            </a>
+            {desc && (
+              <div
+                className="font-sm color-grey-500"
+                dangerouslySetInnerHTML={{ __html: desc }}
+              />
+            )}
           </div>
         </div>
       );

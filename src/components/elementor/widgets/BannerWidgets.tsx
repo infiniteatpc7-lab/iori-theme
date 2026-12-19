@@ -137,7 +137,7 @@ export function BannerWidget({
       return (
         <section className="section banner-3">
           <div className="container">
-            <div className="banner-1" style={{ paddingTop: "40px", paddingBottom: "40px" }}>
+            <div className="banner-1" style={{ paddingTop: "40px" }}>
               <div className="row align-items-end">
                 <div className="col-lg-6 pt-0 pb-0">
                   <span className="title-line line-48 wow animate__animated animate__fadeInUp" data-wow-delay=".0s">

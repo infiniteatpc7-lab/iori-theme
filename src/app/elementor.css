@@ -65,12 +65,24 @@
   display: none;
 }
 
+@media (max-width: 1199px) {
+  .iori-stack-lg > .elementor-container > .elementor-column {
+    width: 100% !important;
+  }
+}
+
 @media (max-width: 991px) {
   .elementor-column {
     width: 100% !important;
   }
   .elementor-hidden-desktop {
     display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .iori-testimonial-offset {
+    margin-left: 0 !important;
   }
 }
 

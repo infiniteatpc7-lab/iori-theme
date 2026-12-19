@@ -79,7 +79,7 @@ function RenderNode({ node }: { node: ElementorNode }) {
       <div
         className={`elementor-widget ${customClass}`}
         style={{
-          ...(margin ? { margin } : {}),
+          ...(margin ? { margin, width: "auto" } : {}),
           ...(padding ? { padding } : {}),
         }}
       >
@@ -89,7 +89,7 @@ function RenderNode({ node }: { node: ElementorNode }) {
   }
 
   if (node.elType === "column") {
-    const colSize = Number(settings._column_size || 100);
+    const colSize = Number(settings._inline_size || settings._column_size || 100);
     const customClass = str(settings.css_classes || settings._css_classes);
     const padding = toSpacing(settings.padding);
     const margin = toSpacing(settings.margin);
